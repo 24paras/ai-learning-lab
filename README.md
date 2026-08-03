@@ -8,4 +8,5 @@
 6. Memory
 7. MCP
 8. Mini Projects
+   - [Meeting Summary](mini-projects/meeting_summary/) — AI meeting notes assistant (FastAPI)
 9. Notes
