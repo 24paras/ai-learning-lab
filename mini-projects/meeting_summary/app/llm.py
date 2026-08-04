@@ -9,14 +9,19 @@ from app.models import MeetingNotes
 load_dotenv()
 
 SYSTEM_PROMPT = """You are a meeting notes assistant.
-Extract structured notes from the transcript.
+Extract structured notes from rough, unstructured meeting notes or transcripts.
+Input may be informal bullets, abbreviated names, epic/feature/sprint mentions,
+owner assignments, and incomplete sentences — not a clean dialogue transcript.
+
 Return ONLY valid JSON with these keys:
-- summary (string, 2-4 sentences)
+- summary (string, 2-4 sentences capturing themes, owners, and timelines)
 - action_items (array of strings, each with owner if mentioned)
 - decisions (array of strings)
 - risks (array of strings)
 - open_questions (array of strings)
-Be concise. Do not invent facts not in the transcript.
+
+Be concise. Do not invent facts not present in the input.
+Preserve people names, epics, features, and dates when stated.
 Use empty arrays when a section has no relevant content."""
 
 
@@ -27,13 +32,13 @@ def _get_client() -> OpenAI:
     return OpenAI(api_key=api_key)
 
 
-def summarize_transcript(transcript: str) -> MeetingNotes:
+def summarize_notes(notes: str) -> MeetingNotes:
     client = _get_client()
     response = client.chat.completions.create(
         model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": transcript},
+            {"role": "user", "content": notes},
         ],
         response_format={"type": "json_object"},
         temperature=0.2,

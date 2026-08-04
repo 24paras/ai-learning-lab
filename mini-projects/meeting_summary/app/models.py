@@ -1,12 +1,13 @@
-from pydantic import BaseModel, Field
+from pydantic import AliasChoices, BaseModel, Field
 
 
 class SummarizeRequest(BaseModel):
-    transcript: str = Field(
+    notes: str = Field(
         ...,
         min_length=1,
         max_length=100_000,
-        description="Raw meeting transcript text",
+        description="Raw unstructured meeting notes or transcript text",
+        validation_alias=AliasChoices("notes", "transcript"),
     )
 
 
