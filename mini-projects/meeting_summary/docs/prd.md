@@ -2,7 +2,7 @@
 
 ## Problem
 
-After meetings, teams manually write summaries and track action items. Transcripts exist (Zoom, Teams, manual notes) but turning them into usable output is slow and inconsistent.
+After meetings, teams manually write summaries and track action items. Notes are often rough and unstructured (bullets, owner names, epics, open questions) and turning them into usable output is slow and inconsistent.
 
 ## Users
 
@@ -14,7 +14,7 @@ After meetings, teams manually write summaries and track action items. Transcrip
 
 | Feature | Description |
 |---------|-------------|
-| Transcript input | Single text field (paste) |
+| Unstructured notes input | Plain text body or JSON `{ "notes": "..." }` — no pre-structuring required |
 | Summary | Short narrative of what happened |
 | Action items | Tasks with owners when stated |
 | Decisions | Explicit choices made |
@@ -26,8 +26,8 @@ After meetings, teams manually write summaries and track action items. Transcrip
 
 ## Success criteria
 
-- `POST /summarize` accepts a transcript and returns valid JSON within ~30s for typical meetings
-- All five output sections populated when content exists in the transcript
-- No hallucinated action items or decisions (grounded in transcript)
-- README documents setup and one curl example
+- `POST /summarize` accepts rough unstructured notes (plain text or JSON) and returns valid JSON within ~30s for typical meetings
+- All five output sections populated when content exists in the notes
+- No hallucinated action items or decisions (grounded in input)
+- README documents setup and curl examples for plain text and JSON
 - PRD aligned with shipped scope
